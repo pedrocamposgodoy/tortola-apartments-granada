@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { EMPRESA } from "@/lib/empresa";
-import { REGLAS_TARIFAS, TARIFAS, TIPOS_DIA } from "@/lib/tarifas";
+import { PERIODO_TARIFAS, REGLAS_TARIFAS, TARIFAS, TIPOS_DIA } from "@/lib/tarifas";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { LegalLinks } from "@/components/LegalLinks";
 
 const URL_PAGINA = "https://www.apartamentostortola.com/tarifas";
-const TITULO = "Tarifas | Apartamentos Tórtola 10 · Granada";
+const TITULO = "Tarifas de diciembre 2026 | Apartamentos Tórtola 10 · Granada";
 const DESCRIPCION =
-  "Precios por noche de los apartamentos Perla, Jade y Coral en Granada: hasta 4 personas, limpieza e IVA incluidos. Reserva directa, sin comisiones.";
+  "Tarifas de diciembre de 2026 de los apartamentos Perla, Jade y Coral en Granada: precio por noche, hasta 4 personas, limpieza e IVA incluidos. Reserva directa.";
 
 export const Route = createFileRoute("/tarifas")({
   head: () => ({
@@ -68,11 +68,11 @@ function Tarifas() {
             Calle Tórtola 10 · Granada
           </p>
           <h1 className="mt-4 font-display text-4xl leading-tight text-foreground sm:text-5xl">
-            Tarifas
+            Tarifas de diciembre
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base font-medium text-foreground/80">
-            Precio por noche, para hasta 4 personas, con limpieza final e IVA incluidos. Reserva
-            directa, sin comisiones.
+            Precios para estancias en {PERIODO_TARIFAS}. Por noche, hasta 4 personas, con limpieza
+            final e IVA incluidos. Reserva directa, sin comisiones.
           </p>
         </div>
       </section>

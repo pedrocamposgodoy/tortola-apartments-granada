@@ -5,6 +5,9 @@
  * siguen pendientes de contrastar con el mercado.
  */
 
+/** Periodo al que se refieren los precios; se muestra en la página. */
+export const PERIODO_TARIFAS = "diciembre de 2026";
+
 export type TipoDia = "normal" | "finde" | "festivo";
 
 export type TarifaApartamento = {
