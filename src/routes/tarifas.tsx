@@ -129,6 +129,10 @@ function Tarifas() {
             Consultar disponibilidad
             <ArrowRight className="h-4 w-4" />
           </a>
+          <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
+            El calendario de reservas está desactivado: los apartamentos están todavía en fase de
+            apertura. Para consultar disponibilidad, es mejor que nos escribas por correo.
+          </p>
           <p className="mt-3 text-sm text-muted-foreground">
             Escríbenos a{" "}
             <a href={`mailto:${EMPRESA.email}`} className="font-medium text-primary hover:underline">

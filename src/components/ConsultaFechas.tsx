@@ -47,6 +47,10 @@ export function ConsultaFechas({ extraNombre }: { extraNombre?: string | undefin
       <p className="mt-1 text-center text-sm text-muted-foreground">
         Selecciona entrada y salida y te respondemos con disponibilidad y precio.
       </p>
+      <p className="mx-auto mt-3 max-w-md rounded-xl border border-border bg-muted/60 px-4 py-2.5 text-center text-xs text-muted-foreground">
+        El calendario de reservas está desactivado: los apartamentos están todavía en fase de
+        apertura. Para consultar fechas, es mejor que nos escribas por correo.
+      </p>
       {extraNombre && (
         <p className="mx-auto mt-4 w-fit rounded-full border border-primary/30 bg-primary/10 px-5 py-2 text-sm font-medium text-primary">
           Experiencia seleccionada: {extraNombre}
