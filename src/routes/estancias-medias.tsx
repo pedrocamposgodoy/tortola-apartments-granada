@@ -410,6 +410,7 @@ function EstanciasMedias() {
           <Link to="/" className="hover:text-primary">
             Inicio
           </Link>
+          <Link to="/tarifas" className="hover:text-primary">Tarifas</Link>
           <Link to="/experiencias" className="hover:text-primary">
             Experiencias
           </Link>

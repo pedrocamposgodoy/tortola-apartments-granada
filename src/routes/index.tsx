@@ -586,6 +586,12 @@ function Index() {
               );
             })}
           </nav>
+          <Link
+            to="/tarifas"
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/50 bg-background/90 px-6 py-2.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-secondary"
+          >
+            Ver tarifas
+          </Link>
         </div>
         {/* Silueta de Sierra Nevada */}
         <svg
@@ -950,6 +956,7 @@ function Index() {
         />
         <div className="mb-3 flex flex-wrap justify-center gap-4">
           <Link to="/" className="hover:text-primary">Inicio</Link>
+          <Link to="/tarifas" className="hover:text-primary">Tarifas</Link>
           <Link to="/experiencias" className="hover:text-primary">Experiencias</Link>
           <Link to="/estancias-medias" className="hover:text-primary">
             Estancias de varias semanas o meses
