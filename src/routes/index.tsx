@@ -914,6 +914,14 @@ function Index() {
                   <div>
                     <p className="font-medium">{t}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">{d}</p>
+                    {i === 2 && (
+                      <Link
+                        to="/guia"
+                        className="mt-3 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-background/80 px-5 py-2.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-primary hover:text-primary-foreground"
+                      >
+                        Guía del viajero: cómo entrar, los stores y más →
+                      </Link>
+                    )}
                   </div>
                 </li>
               ))}
@@ -961,6 +969,7 @@ function Index() {
           <Link to="/estancias-medias" className="hover:text-primary">
             Estancias de varias semanas o meses
           </Link>
+          <Link to="/guia" className="hover:text-primary">Guía del viajero</Link>
           <a href="#contacto" className="hover:text-primary">Reservar</a>
         </div>
         <p className="mb-2 text-sm text-foreground">
