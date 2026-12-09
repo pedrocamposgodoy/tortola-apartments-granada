@@ -914,6 +914,15 @@ function Index() {
                   <div>
                     <p className="font-medium">{t}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">{d}</p>
+                    {i === 2 && (
+                      <Link
+                        to="/guia"
+                        hash="entrada"
+                        className="mt-1 inline-block text-sm font-medium text-primary underline underline-offset-2 hover:no-underline"
+                      >
+                        Mira cómo se entra →
+                      </Link>
+                    )}
                   </div>
                 </li>
               ))}
@@ -961,6 +970,7 @@ function Index() {
           <Link to="/estancias-medias" className="hover:text-primary">
             Estancias de varias semanas o meses
           </Link>
+          <Link to="/guia" className="hover:text-primary">Guía para huéspedes</Link>
           <a href="#contacto" className="hover:text-primary">Reservar</a>
         </div>
         <p className="mb-2 text-sm text-foreground">
