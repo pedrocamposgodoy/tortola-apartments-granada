@@ -1,11 +1,13 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { EMPRESA } from "@/lib/empresa";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { LegalLinks } from "@/components/LegalLinks";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const TITULO = "Guía del apartamento | Apartamentos Tórtola 10 · Granada";
+const TITULO = "Guía del viajero | Apartamentos Tórtola 10 · Granada";
 const DESCRIPCION =
-  "Cómo entrar, cómo cerrar al salir y cómo manejar los stores en los apartamentos de Tórtola 10.";
+  "Guía del viajero de Apartamentos Tórtola 10: cómo funcionan los accesos y los aparatos del apartamento, y cómo llegar.";
 
 export const Route = createFileRoute("/guia")({
   head: () => ({
@@ -101,6 +103,11 @@ function Texto({ es, en }: { es: React.ReactNode; en: React.ReactNode }) {
 }
 
 function Guia() {
+  const [pestana, setPestana] = useState("aparatos");
+  useEffect(() => {
+    if (window.location.hash === "#llegada") setPestana("llegada");
+  }, []);
+
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="absolute inset-x-0 top-0 z-20 border-b border-border bg-background/90 shadow-sm backdrop-blur-md">
@@ -134,107 +141,167 @@ function Guia() {
             Calle Tórtola 10 · Granada
           </p>
           <h1 className="mt-4 font-display text-4xl leading-tight text-foreground sm:text-5xl">
-            Guía del apartamento
+            Guía del viajero
           </h1>
-          <p className="mt-1 text-sm uppercase tracking-[0.2em] text-primary">Apartment guide</p>
+          <p className="mt-1 text-sm uppercase tracking-[0.2em] text-primary">
+            Traveller&apos;s guide
+          </p>
           <p className="mx-auto mt-5 max-w-xl text-base font-medium text-foreground/80">
-            Tres cosas que conviene saber: cómo entrar, cómo cerrar al salir y cómo manejar los
-            stores. Su PIN de acceso se lo enviamos aparte, por mensaje.
+            Todo lo que conviene saber para su estancia: cómo funcionan los accesos y los aparatos
+            del apartamento, y cómo llegar. Su PIN de acceso se lo enviamos aparte, por mensaje.
           </p>
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
-            Three things worth knowing: how to get in, how to lock up when you leave and how to use
-            the blinds. Your access PIN is sent separately, by message.
+            Everything worth knowing for your stay: how the access and the appliances in the
+            apartment work, and how to get here. Your access PIN is sent separately, by message.
           </p>
-          <nav aria-label="Secciones" className="mt-6 flex flex-wrap justify-center gap-2 text-sm">
-            {[
-              ["#entrada", "Entrar · Getting in"],
-              ["#salida", "Salir · Leaving"],
-              ["#stores", "Stores · Blinds"],
-            ].map(([href, texto]) => (
-              <a
-                key={href}
-                href={href}
-                className="rounded-full border border-border bg-background/80 px-4 py-2 text-foreground transition-colors hover:bg-muted"
-              >
-                {texto}
-              </a>
-            ))}
-          </nav>
         </div>
       </section>
 
-      <main className="mx-auto max-w-4xl space-y-6 px-6 py-10">
-        <div id="entrada" className="scroll-mt-28 space-y-6">
-          <Paso
-            id="portal"
-            titulo="1. Puerta de la calle"
-            tituloEn="Street door"
-            video={VIDEO_PORTAL}
-            etiqueta="Teclado de la puerta de la calle: pulse las 6 cifras de su PIN y después la tecla #"
-          >
-            <Texto
-              es="En el teclado de la entrada, pulse las 6 cifras de su PIN y después la tecla #."
-              en="On the entrance keypad, press the 6 digits of your PIN and then the # key."
-            />
-            <Texto
-              es="No hace falta pulsar nada más. No pulse el timbre ni otras teclas."
-              en="Nothing else is needed. Do not press the bell or any other key."
-            />
-          </Paso>
+      <main className="mx-auto max-w-4xl px-6 py-10">
+        <Tabs value={pestana} onValueChange={setPestana}>
+          <TabsList className="mx-auto flex h-auto w-full max-w-xl flex-col gap-1 p-1.5 sm:flex-row">
+            <TabsTrigger
+              value="aparatos"
+              className="w-full flex-1 px-4 py-2.5 text-sm sm:text-base"
+            >
+              En el apartamento · In the apartment
+            </TabsTrigger>
+            <TabsTrigger value="llegada" className="w-full flex-1 px-4 py-2.5 text-sm sm:text-base">
+              Llegada y aparcamiento · Arrival &amp; parking
+            </TabsTrigger>
+          </TabsList>
 
-          <Paso
-            id="apartamento"
-            titulo="2. Puerta de su apartamento"
-            tituloEn="Your apartment door"
-            video={VIDEO_APARTAMENTO}
-            etiqueta="Teclado de la puerta del apartamento: toque una tecla si está apagado, introduzca las 6 cifras y pulse el botón verde"
-          >
-            <Texto
-              es="El teclado suele encenderse solo al acercarse. Si está apagado, toque cualquier tecla y espere a que se ilumine."
-              en="The keypad normally lights up by itself as you approach. If it is off, touch any key and wait until it lights up."
-            />
-            <Texto
-              es="Introduzca las 6 cifras de su PIN y pulse el botón verde ✓."
-              en="Enter the 6 digits of your PIN and press the green ✓ button."
-            />
-          </Paso>
-        </div>
+          <TabsContent value="aparatos" className="mt-8 space-y-6">
+            <nav aria-label="Secciones" className="flex flex-wrap justify-center gap-2 text-sm">
+              {[
+                ["#entrada", "Entrar · Getting in"],
+                ["#salida", "Salir · Leaving"],
+                ["#stores", "Stores · Blinds"],
+              ].map(([href, texto]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="rounded-full border border-border bg-background/80 px-4 py-2 text-foreground transition-colors hover:bg-muted"
+                >
+                  {texto}
+                </a>
+              ))}
+            </nav>
 
-        <Paso
-          id="salida"
-          titulo="Al salir"
-          tituloEn="When you leave"
-          video={VIDEO_CIERRE}
-          etiqueta="Cómo cerrar con pestillo: pulse la tecla Yale de arriba"
-        >
-          <Texto
-            es="Cierre la puerta al salir. Para más seguridad y para que se eche el pestillo, pulse la tecla Yale de la parte de arriba del teclado."
-            en="Close the door when you leave. For extra security and to lock the deadbolt, press the Yale key at the top of the keypad."
-          />
-          <Texto es="Es opcional, pero recomendado." en="It is optional, but recommended." />
-        </Paso>
+            <div id="entrada" className="scroll-mt-28 space-y-6">
+              <Paso
+                id="portal"
+                titulo="1. Puerta de la calle"
+                tituloEn="Street door"
+                video={VIDEO_PORTAL}
+                etiqueta="Teclado de la puerta de la calle: pulse las 6 cifras de su PIN y después la tecla #"
+              >
+                <Texto
+                  es="En el teclado de la entrada, pulse las 6 cifras de su PIN y después la tecla #."
+                  en="On the entrance keypad, press the 6 digits of your PIN and then the # key."
+                />
+                <Texto
+                  es="No hace falta pulsar nada más. No pulse el timbre ni otras teclas."
+                  en="Nothing else is needed. Do not press the bell or any other key."
+                />
+              </Paso>
 
-        <Paso
-          id="stores"
-          titulo="Stores"
-          tituloEn="Blinds"
-          video={VIDEO_STORES}
-          etiqueta="Mando de los stores: elija el canal con las flechas laterales y suba o baje con las flechas de arriba y de abajo"
-        >
-          <Texto
-            es="El mando controla los dos stores: canal 1, blackout (exterior, para dormir); canal 2, translúcido (interior, para la intimidad)."
-            en="The remote controls both blinds: channel 1, blackout (outside, for sleeping); channel 2, translucent (inside, for privacy)."
-          />
-          <Texto
-            es="Elija el canal con las flechas laterales. Después, la flecha de arriba sube el store y la de abajo lo baja. Con una sola pulsación sube o baja del todo."
-            en="Choose the channel with the side arrows. Then the top arrow raises the blind and the bottom arrow lowers it. One press moves it all the way."
-          />
-          <p className="text-sm text-muted-foreground">
-            Solo funcionan los canales 1 y 2. · Only channels 1 and 2 work.
-          </p>
-        </Paso>
+              <Paso
+                id="apartamento"
+                titulo="2. Puerta de su apartamento"
+                tituloEn="Your apartment door"
+                video={VIDEO_APARTAMENTO}
+                etiqueta="Teclado de la puerta del apartamento: toque una tecla si está apagado, introduzca las 6 cifras y pulse el botón verde"
+              >
+                <Texto
+                  es="El teclado suele encenderse solo al acercarse. Si está apagado, toque cualquier tecla y espere a que se ilumine."
+                  en="The keypad normally lights up by itself as you approach. If it is off, touch any key and wait until it lights up."
+                />
+                <Texto
+                  es="Introduzca las 6 cifras de su PIN y pulse el botón verde ✓."
+                  en="Enter the 6 digits of your PIN and press the green ✓ button."
+                />
+              </Paso>
+            </div>
 
-        <div className="rounded-3xl border border-border bg-card p-6 text-center">
+            <Paso
+              id="salida"
+              titulo="Al salir"
+              tituloEn="When you leave"
+              video={VIDEO_CIERRE}
+              etiqueta="Cómo cerrar con pestillo: pulse la tecla Yale de arriba"
+            >
+              <Texto
+                es="Cierre la puerta al salir. Para más seguridad y para que se eche el pestillo, pulse la tecla Yale de la parte de arriba del teclado."
+                en="Close the door when you leave. For extra security and to lock the deadbolt, press the Yale key at the top of the keypad."
+              />
+              <Texto es="Es opcional, pero recomendado." en="It is optional, but recommended." />
+            </Paso>
+
+            <Paso
+              id="stores"
+              titulo="Stores"
+              tituloEn="Blinds"
+              video={VIDEO_STORES}
+              etiqueta="Mando de los stores: elija el canal con las flechas laterales y suba o baje con las flechas de arriba y de abajo"
+            >
+              <Texto
+                es="El mando controla los dos stores: canal 1, blackout (exterior, para dormir); canal 2, translúcido (interior, para la intimidad)."
+                en="The remote controls both blinds: channel 1, blackout (outside, for sleeping); channel 2, translucent (inside, for privacy)."
+              />
+              <Texto
+                es="Elija el canal con las flechas laterales. Después, la flecha de arriba sube el store y la de abajo lo baja. Con una sola pulsación sube o baja del todo."
+                en="Choose the channel with the side arrows. Then the top arrow raises the blind and the bottom arrow lowers it. One press moves it all the way."
+              />
+              <p className="text-sm text-muted-foreground">
+                Solo funcionan los canales 1 y 2. · Only channels 1 and 2 work.
+              </p>
+            </Paso>
+          </TabsContent>
+
+          <TabsContent value="llegada" id="llegada" className="mt-8 space-y-6">
+            <article className="rounded-3xl border border-border bg-card p-5 sm:p-7">
+              <h2 className="font-display text-3xl text-foreground">Cómo llegar</h2>
+              <p className="text-sm uppercase tracking-[0.2em] text-primary">Getting here</p>
+              <div className="mt-4 space-y-4 text-base text-foreground/90">
+                <Texto
+                  es={
+                    <>
+                      Estamos en{" "}
+                      <span translate="no" className="notranslate">
+                        Calle Tórtola, 10, Granada
+                      </span>
+                      , en el barrio de Beiro. La estación de tren, el metro y el bus del aeropuerto
+                      quedan a unos 2 minutos a pie.
+                    </>
+                  }
+                  en="We are at Calle Tórtola 10, Granada, in the Beiro district. The train station, the metro and the airport bus are about 2 minutes away on foot."
+                />
+                <Texto
+                  es="El acceso a los apartamentos es a pie de calle, sin escaleras."
+                  en="Access to the apartments is at street level, with no stairs."
+                />
+              </div>
+            </article>
+
+            <article className="rounded-3xl border border-border bg-card p-5 sm:p-7">
+              <h2 className="font-display text-3xl text-foreground">Aparcamiento</h2>
+              <p className="text-sm uppercase tracking-[0.2em] text-primary">Parking</p>
+              <div className="mt-4 space-y-4 text-base text-foreground/90">
+                <Texto
+                  es="Disponemos de garaje privado, según disponibilidad y con coste adicional. Consúltenos al reservar."
+                  en="We have a private garage, subject to availability and at an extra cost. Please ask us when you book."
+                />
+                <p className="text-sm text-muted-foreground">
+                  Iremos ampliando esta sección con más consejos para su llegada. · We will add more
+                  tips for your arrival here.
+                </p>
+              </div>
+            </article>
+          </TabsContent>
+        </Tabs>
+
+        <div className="mt-8 rounded-3xl border border-border bg-card p-6 text-center">
           <h2 className="font-display text-2xl">¿Alguna duda? · Any questions?</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Escríbanos o llámenos y le ayudamos. · Write or call us and we will help.

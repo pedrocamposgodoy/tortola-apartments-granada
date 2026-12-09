@@ -164,7 +164,7 @@ function Tarifas() {
             Estancias de varias semanas o meses
           </Link>
           <Link to="/guia" className="hover:text-primary">
-            Guía para huéspedes
+            Guía del viajero
           </Link>
           <Link to="/" hash="contacto" className="hover:text-primary">
             Reservar
