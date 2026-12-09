@@ -159,15 +159,22 @@ function Guia() {
 
       <main className="mx-auto max-w-4xl px-6 py-10">
         <Tabs value={pestana} onValueChange={setPestana}>
-          <TabsList className="mx-auto flex h-auto w-full max-w-xl flex-col gap-1 p-1.5 sm:flex-row">
+          <TabsList className="mx-auto grid h-auto w-full max-w-3xl grid-cols-1 gap-3 bg-transparent p-0 sm:grid-cols-2">
             <TabsTrigger
               value="aparatos"
-              className="w-full flex-1 px-4 py-2.5 text-sm sm:text-base"
+              className="h-auto flex-col whitespace-normal rounded-2xl border border-border bg-card px-4 py-3 text-center text-foreground shadow-sm hover:bg-muted data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md"
             >
-              En el apartamento · In the apartment
+              <span className="block text-base font-semibold sm:text-lg">En el apartamento</span>
+              <span className="block text-xs opacity-80 sm:text-sm">In the apartment</span>
             </TabsTrigger>
-            <TabsTrigger value="llegada" className="w-full flex-1 px-4 py-2.5 text-sm sm:text-base">
-              Llegada y aparcamiento · Arrival &amp; parking
+            <TabsTrigger
+              value="llegada"
+              className="h-auto flex-col whitespace-normal rounded-2xl border border-border bg-card px-4 py-3 text-center text-foreground shadow-sm hover:bg-muted data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md"
+            >
+              <span className="block text-base font-semibold sm:text-lg">
+                Llegada y aparcamiento
+              </span>
+              <span className="block text-xs opacity-80 sm:text-sm">Arrival &amp; parking</span>
             </TabsTrigger>
           </TabsList>
 
