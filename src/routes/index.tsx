@@ -491,12 +491,6 @@ function Index() {
         <TravelMap />
         <div aria-hidden="true" className="hero-halo absolute inset-0" />
         <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <div className="flex flex-wrap justify-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--terracota)]/40 bg-card px-4 py-1.5 text-sm font-semibold text-[var(--terracota)]">
-              <Sparkles className="h-4 w-4" />
-              Grand Opening · Apertura prevista en enero 2027
-            </span>
-          </div>
           <h1 className="title-relief mt-4 font-display text-[2.4rem] font-bold leading-[1.08] tracking-tight sm:mt-5 sm:text-6xl">
             Apartamentos confortables en el mejor sitio para disfrutar de <span translate="no" className="notranslate">Granada</span>
           </h1>
