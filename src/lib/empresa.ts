@@ -9,9 +9,9 @@ export const EMPRESA = {
   telefonoLink: "+34669040636",
   establecimiento: "Calle Tórtola, 10, Granada",
   web: "https://apartamentostortola.com",
-  /** Pendiente: número del Registro de Turismo de Andalucía (VUT/AT-GR-xxxxx). */
-  registroTurismo: "",
+  /** Signatura del Registro de Turismo de Andalucía (resolución de 05/12/2026). */
+  registroTurismo: "A/GR/00544",
   /** Pendiente: número del Registro Único de Arrendamientos. */
   registroArrendamientos: "",
-  actualizado: "octubre de 2026",
+  actualizado: "diciembre de 2026",
 };
