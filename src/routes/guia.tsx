@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Blinds, DoorOpen, KeyRound, Lock, MapPin, SquareParking } from "lucide-react";
+import { Blinds, DoorOpen, KeyRound, Lock, MapPin, SquareParking, Thermometer } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { EMPRESA } from "@/lib/empresa";
 import { LanguageSelector } from "@/components/LanguageSelector";
@@ -40,6 +40,8 @@ const VIDEO_APARTAMENTO: Video = {
 };
 const VIDEO_CIERRE: Video = { id: "cierre", archivo: "cierre", ancho: 440, alto: 1102, max: 260 };
 const VIDEO_STORES: Video = { id: "stores", archivo: "stores", ancho: 440, alto: 1148, max: 260 };
+
+const VIDEO_CLIMA: Video = { id: "clima", archivo: "clima", ancho: 440, alto: 1102, max: 260 };
 
 function VideoGuia({ video, etiqueta }: { video: Video; etiqueta: string }) {
   return (
@@ -111,6 +113,7 @@ const MENU = [
       { id: "apartamento", es: "Puerta del apartamento", en: "Apartment door", Icono: KeyRound },
       { id: "salida", es: "Al salir", en: "When you leave", Icono: Lock },
       { id: "stores", es: "Stores", en: "Blinds", Icono: Blinds },
+      { id: "clima", es: "Climatización", en: "Heating & cooling", Icono: Thermometer },
     ],
   },
   {
@@ -207,7 +210,7 @@ function Guia() {
                 {g.grupo} · {g.grupoEn}
               </p>
               <div
-                className={`grid grid-cols-2 gap-3 ${g.opciones.length > 2 ? "sm:grid-cols-4" : ""}`}
+                className={`grid grid-cols-2 gap-3 ${g.opciones.length > 2 ? "sm:grid-cols-5" : ""}`}
               >
                 {g.opciones.map(({ id, es, en, Icono }) => (
                   <a
@@ -299,6 +302,33 @@ function Guia() {
               />
               <p className="text-sm text-muted-foreground">
                 Solo funcionan los canales 1 y 2. · Only channels 1 and 2 work.
+              </p>
+            </Paso>
+          </div>
+
+          <div hidden={elegido !== "clima"}>
+            <Paso
+              id="clima"
+              titulo="Climatización"
+              tituloEn="Heating & cooling"
+              video={VIDEO_CLIMA}
+              etiqueta="Mando de la climatización: botón de encendido y flechas de arriba y abajo para la temperatura"
+            >
+              <Texto
+                es="Pulse el botón de encendido, arriba a la derecha. Se enciende una luz verde."
+                en="Press the power button, top right. A green light comes on."
+              />
+              <Texto
+                es="Elija la temperatura con las flechas de arriba y de abajo."
+                en="Set the temperature with the up and down arrows."
+              />
+              <Texto
+                es="Para apagar, pulse otra vez el botón de encendido."
+                en="To switch off, press the power button again."
+              />
+              <p className="text-sm text-muted-foreground">
+                Si la pantalla está sin luz, la primera pulsación de una flecha solo la ilumina. · If
+                the screen is unlit, the first press of an arrow only lights it up.
               </p>
             </Paso>
           </div>
