@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
+import { Blinds, DoorOpen, KeyRound, Lock, MapPin, SquareParking } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { EMPRESA } from "@/lib/empresa";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { LegalLinks } from "@/components/LegalLinks";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const TITULO = "Guía del viajero | Apartamentos Tórtola 10 · Granada";
 const DESCRIPCION =
@@ -78,7 +78,7 @@ function Paso({
   children: React.ReactNode;
 }) {
   return (
-    <article id={id} className="scroll-mt-28 rounded-3xl border border-border bg-card p-5 sm:p-7">
+    <article id={id} className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 sm:p-7">
       <div className="grid items-start gap-6 sm:grid-cols-[auto_1fr]">
         <div className="mx-auto sm:mx-0">
           <VideoGuia video={video} etiqueta={etiqueta} />
@@ -102,11 +102,53 @@ function Texto({ es, en }: { es: React.ReactNode; en: React.ReactNode }) {
   );
 }
 
+const MENU = [
+  {
+    grupo: "En el apartamento",
+    grupoEn: "In the apartment",
+    opciones: [
+      { id: "portal", es: "Puerta de la calle", en: "Street door", Icono: DoorOpen },
+      { id: "apartamento", es: "Puerta del apartamento", en: "Apartment door", Icono: KeyRound },
+      { id: "salida", es: "Al salir", en: "When you leave", Icono: Lock },
+      { id: "stores", es: "Stores", en: "Blinds", Icono: Blinds },
+    ],
+  },
+  {
+    grupo: "Llegada y aparcamiento",
+    grupoEn: "Arrival & parking",
+    opciones: [
+      { id: "llegada", es: "Cómo llegar", en: "Getting here", Icono: MapPin },
+      { id: "aparcamiento", es: "Aparcamiento", en: "Parking", Icono: SquareParking },
+    ],
+  },
+];
+
+const APARTADOS = MENU.flatMap((g) => g.opciones.map((o) => o.id));
+
 function Guia() {
-  const [pestana, setPestana] = useState("aparatos");
+  const [elegido, setElegido] = useState("");
+
+  // El apartado elegido va en la dirección (/guia#stores): se puede enviar el enlace directo
+  // y el botón "atrás" del móvil vuelve al menú.
   useEffect(() => {
-    if (window.location.hash === "#llegada") setPestana("llegada");
+    const leer = () => {
+      const hash = window.location.hash.slice(1);
+      setElegido(APARTADOS.includes(hash) ? hash : "");
+    };
+    leer();
+    window.addEventListener("hashchange", leer);
+    return () => window.removeEventListener("hashchange", leer);
   }, []);
+
+  useEffect(() => {
+    if (!elegido) return;
+    const bloque = document.getElementById(elegido);
+    bloque?.scrollIntoView({ behavior: "smooth", block: "start" });
+    bloque
+      ?.querySelector("video")
+      ?.play()
+      .catch(() => {});
+  }, [elegido]);
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
@@ -158,79 +200,72 @@ function Guia() {
       </section>
 
       <main className="mx-auto max-w-4xl px-6 py-10">
-        <Tabs value={pestana} onValueChange={setPestana}>
-          <TabsList className="mx-auto grid h-auto w-full max-w-3xl grid-cols-1 gap-3 bg-transparent p-0 sm:grid-cols-2">
-            <TabsTrigger
-              value="aparatos"
-              className="h-auto flex-col whitespace-normal rounded-2xl border border-border bg-card px-4 py-3 text-center text-foreground shadow-sm hover:bg-muted data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md"
-            >
-              <span className="block text-base font-semibold sm:text-lg">En el apartamento</span>
-              <span className="block text-xs opacity-80 sm:text-sm">In the apartment</span>
-            </TabsTrigger>
-            <TabsTrigger
-              value="llegada"
-              className="h-auto flex-col whitespace-normal rounded-2xl border border-border bg-card px-4 py-3 text-center text-foreground shadow-sm hover:bg-muted data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md"
-            >
-              <span className="block text-base font-semibold sm:text-lg">
-                Llegada y aparcamiento
-              </span>
-              <span className="block text-xs opacity-80 sm:text-sm">Arrival &amp; parking</span>
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="aparatos" className="mt-8 space-y-6">
-            <nav aria-label="Secciones" className="flex flex-wrap justify-center gap-2 text-sm">
-              {[
-                ["#entrada", "Entrar · Getting in"],
-                ["#salida", "Salir · Leaving"],
-                ["#stores", "Stores · Blinds"],
-              ].map(([href, texto]) => (
-                <a
-                  key={href}
-                  href={href}
-                  className="rounded-full border border-border bg-background/80 px-4 py-2 text-foreground transition-colors hover:bg-muted"
-                >
-                  {texto}
-                </a>
-              ))}
-            </nav>
-
-            <div id="entrada" className="scroll-mt-28 space-y-6">
-              <Paso
-                id="portal"
-                titulo="1. Puerta de la calle"
-                tituloEn="Street door"
-                video={VIDEO_PORTAL}
-                etiqueta="Teclado de la puerta de la calle: pulse las 6 cifras de su PIN y después la tecla #"
+        <nav id="menu" aria-label="Apartados de la guía" className="scroll-mt-6 space-y-6">
+          {MENU.map((g) => (
+            <div key={g.grupo}>
+              <p className="mb-3 text-center text-xs uppercase tracking-[0.2em] text-primary">
+                {g.grupo} · {g.grupoEn}
+              </p>
+              <div
+                className={`grid grid-cols-2 gap-3 ${g.opciones.length > 2 ? "sm:grid-cols-4" : ""}`}
               >
-                <Texto
-                  es="En el teclado de la entrada, pulse las 6 cifras de su PIN y después la tecla #."
-                  en="On the entrance keypad, press the 6 digits of your PIN and then the # key."
-                />
-                <Texto
-                  es="No hace falta pulsar nada más. No pulse el timbre ni otras teclas."
-                  en="Nothing else is needed. Do not press the bell or any other key."
-                />
-              </Paso>
-
-              <Paso
-                id="apartamento"
-                titulo="2. Puerta de su apartamento"
-                tituloEn="Your apartment door"
-                video={VIDEO_APARTAMENTO}
-                etiqueta="Teclado de la puerta del apartamento: toque una tecla si está apagado, introduzca las 6 cifras y pulse el botón verde"
-              >
-                <Texto
-                  es="El teclado suele encenderse solo al acercarse. Si está apagado, toque cualquier tecla y espere a que se ilumine."
-                  en="The keypad normally lights up by itself as you approach. If it is off, touch any key and wait until it lights up."
-                />
-                <Texto
-                  es="Introduzca las 6 cifras de su PIN y pulse el botón verde ✓."
-                  en="Enter the 6 digits of your PIN and press the green ✓ button."
-                />
-              </Paso>
+                {g.opciones.map(({ id, es, en, Icono }) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={elegido === id ? "true" : undefined}
+                    className="flex flex-col items-center gap-1 rounded-2xl border border-border bg-card px-3 py-4 text-center text-foreground shadow-sm transition-colors hover:bg-muted aria-[current=true]:border-primary aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground"
+                  >
+                    <Icono aria-hidden="true" className="h-7 w-7" />
+                    <span className="text-base font-semibold leading-tight">{es}</span>
+                    <span className="text-xs opacity-80">{en}</span>
+                  </a>
+                ))}
+              </div>
             </div>
+          ))}
+        </nav>
 
+        <div className={elegido ? "mt-8" : "hidden"}>
+          <div hidden={elegido !== "portal"}>
+            <Paso
+              id="portal"
+              titulo="1. Puerta de la calle"
+              tituloEn="Street door"
+              video={VIDEO_PORTAL}
+              etiqueta="Teclado de la puerta de la calle: pulse las 6 cifras de su PIN y después la tecla #"
+            >
+              <Texto
+                es="En el teclado de la entrada, pulse las 6 cifras de su PIN y después la tecla #."
+                en="On the entrance keypad, press the 6 digits of your PIN and then the # key."
+              />
+              <Texto
+                es="No hace falta pulsar nada más. No pulse el timbre ni otras teclas."
+                en="Nothing else is needed. Do not press the bell or any other key."
+              />
+            </Paso>
+          </div>
+
+          <div hidden={elegido !== "apartamento"}>
+            <Paso
+              id="apartamento"
+              titulo="2. Puerta de su apartamento"
+              tituloEn="Your apartment door"
+              video={VIDEO_APARTAMENTO}
+              etiqueta="Teclado de la puerta del apartamento: toque una tecla si está apagado, introduzca las 6 cifras y pulse el botón verde"
+            >
+              <Texto
+                es="El teclado suele encenderse solo al acercarse. Si está apagado, toque cualquier tecla y espere a que se ilumine."
+                en="The keypad normally lights up by itself as you approach. If it is off, touch any key and wait until it lights up."
+              />
+              <Texto
+                es="Introduzca las 6 cifras de su PIN y pulse el botón verde ✓."
+                en="Enter the 6 digits of your PIN and press the green ✓ button."
+              />
+            </Paso>
+          </div>
+
+          <div hidden={elegido !== "salida"}>
             <Paso
               id="salida"
               titulo="Al salir"
@@ -244,7 +279,9 @@ function Guia() {
               />
               <Texto es="Es opcional, pero recomendado." en="It is optional, but recommended." />
             </Paso>
+          </div>
 
+          <div hidden={elegido !== "stores"}>
             <Paso
               id="stores"
               titulo="Stores"
@@ -264,10 +301,13 @@ function Guia() {
                 Solo funcionan los canales 1 y 2. · Only channels 1 and 2 work.
               </p>
             </Paso>
-          </TabsContent>
+          </div>
 
-          <TabsContent value="llegada" id="llegada" className="mt-8 space-y-6">
-            <article className="rounded-3xl border border-border bg-card p-5 sm:p-7">
+          <div hidden={elegido !== "llegada"}>
+            <article
+              id="llegada"
+              className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 sm:p-7"
+            >
               <h2 className="font-display text-3xl text-foreground">Cómo llegar</h2>
               <p className="text-sm uppercase tracking-[0.2em] text-primary">Getting here</p>
               <div className="mt-4 space-y-4 text-base text-foreground/90">
@@ -290,8 +330,13 @@ function Guia() {
                 />
               </div>
             </article>
+          </div>
 
-            <article className="rounded-3xl border border-border bg-card p-5 sm:p-7">
+          <div hidden={elegido !== "aparcamiento"}>
+            <article
+              id="aparcamiento"
+              className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 sm:p-7"
+            >
               <h2 className="font-display text-3xl text-foreground">Aparcamiento</h2>
               <p className="text-sm uppercase tracking-[0.2em] text-primary">Parking</p>
               <div className="mt-4 space-y-4 text-base text-foreground/90">
@@ -305,8 +350,17 @@ function Guia() {
                 </p>
               </div>
             </article>
-          </TabsContent>
-        </Tabs>
+          </div>
+
+          <p className="mt-6 text-center">
+            <a
+              href="#menu"
+              className="inline-block rounded-full border border-border bg-card px-5 py-2 text-sm text-foreground transition-colors hover:bg-muted"
+            >
+              ↑ Volver al menú · Back to menu
+            </a>
+          </p>
+        </div>
 
         <div className="mt-8 rounded-3xl border border-border bg-card p-6 text-center">
           <h2 className="font-display text-2xl">¿Alguna duda? · Any questions?</h2>
