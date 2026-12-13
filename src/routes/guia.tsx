@@ -1,5 +1,20 @@
 import { useEffect, useState } from "react";
-import { Blinds, DoorOpen, KeyRound, Lock, MapPin, SquareParking, Thermometer } from "lucide-react";
+import {
+  Accessibility,
+  Blinds,
+  Car,
+  Coffee,
+  DoorOpen,
+  KeyRound,
+  Lock,
+  MapPin,
+  Navigation,
+  ShoppingCart,
+  SquareParking,
+  Thermometer,
+  Train,
+} from "lucide-react";
+import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { EMPRESA } from "@/lib/empresa";
 import { LanguageSelector } from "@/components/LanguageSelector";
@@ -67,14 +82,12 @@ function VideoGuia({ video, etiqueta }: { video: Video; etiqueta: string }) {
 function Paso({
   id,
   titulo,
-  tituloEn,
   video,
   etiqueta,
   children,
 }: {
   id: string;
   titulo: string;
-  tituloEn: string;
   video: Video;
   etiqueta: string;
   children: React.ReactNode;
@@ -87,7 +100,6 @@ function Paso({
         </div>
         <div>
           <h2 className="font-display text-3xl text-foreground">{titulo}</h2>
-          <p className="text-sm uppercase tracking-[0.2em] text-primary">{tituloEn}</p>
           <div className="mt-4 space-y-4 text-base text-foreground/90">{children}</div>
         </div>
       </div>
@@ -95,33 +107,61 @@ function Paso({
   );
 }
 
-function Texto({ es, en }: { es: React.ReactNode; en: React.ReactNode }) {
+function Texto({ es }: { es: React.ReactNode }) {
+  return <p>{es}</p>;
+}
+
+/** Dato destacado con icono, para leer de un vistazo. */
+function Dato({
+  Icono,
+  grande,
+  children,
+}: {
+  Icono: typeof MapPin;
+  grande: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
-    <div>
-      <p>{es}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{en}</p>
+    <div className="flex flex-col items-center gap-2 rounded-2xl border border-border bg-background/70 p-4 text-center">
+      <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+        <Icono aria-hidden="true" className="h-7 w-7 text-primary" />
+      </span>
+      <p className="font-display text-2xl leading-tight text-foreground">{grande}</p>
+      <p className="text-sm text-muted-foreground">{children}</p>
     </div>
+  );
+}
+
+function BotonMapa({ busqueda, children }: { busqueda: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(busqueda)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-md transition-opacity hover:opacity-90"
+    >
+      <Navigation aria-hidden="true" className="h-4 w-4" />
+      {children}
+    </a>
   );
 }
 
 const MENU = [
   {
     grupo: "En el apartamento",
-    grupoEn: "In the apartment",
     opciones: [
-      { id: "portal", es: "Puerta de la calle", en: "Street door", Icono: DoorOpen },
-      { id: "apartamento", es: "Puerta del apartamento", en: "Apartment door", Icono: KeyRound },
-      { id: "salida", es: "Al salir", en: "When you leave", Icono: Lock },
-      { id: "stores", es: "Stores", en: "Blinds", Icono: Blinds },
-      { id: "clima", es: "Climatización", en: "Heating & cooling", Icono: Thermometer },
+      { id: "portal", es: "Puerta de la calle", Icono: DoorOpen },
+      { id: "apartamento", es: "Puerta del apartamento", Icono: KeyRound },
+      { id: "salida", es: "Al salir", Icono: Lock },
+      { id: "stores", es: "Stores", Icono: Blinds },
+      { id: "clima", es: "Climatización", Icono: Thermometer },
     ],
   },
   {
     grupo: "Llegada y aparcamiento",
-    grupoEn: "Arrival & parking",
     opciones: [
-      { id: "llegada", es: "Cómo llegar", en: "Getting here", Icono: MapPin },
-      { id: "aparcamiento", es: "Aparcamiento", en: "Parking", Icono: SquareParking },
+      { id: "llegada", es: "Cómo llegar", Icono: MapPin },
+      { id: "aparcamiento", es: "Aparcamiento", Icono: SquareParking },
     ],
   },
 ];
@@ -173,7 +213,7 @@ function Guia() {
             >
               Inicio
             </Link>
-            <LanguageSelector />
+            <LanguageSelector grande />
           </div>
         </nav>
       </header>
@@ -188,16 +228,9 @@ function Guia() {
           <h1 className="mt-4 font-display text-4xl leading-tight text-foreground sm:text-5xl">
             Guía del viajero
           </h1>
-          <p className="mt-1 text-sm uppercase tracking-[0.2em] text-primary">
-            Traveller&apos;s guide
-          </p>
           <p className="mx-auto mt-5 max-w-xl text-base font-medium text-foreground/80">
             Todo lo que conviene saber para su estancia: cómo funcionan los accesos y los aparatos
             del apartamento, y cómo llegar. Su PIN de acceso se lo enviamos aparte, por mensaje.
-          </p>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
-            Everything worth knowing for your stay: how the access and the appliances in the
-            apartment work, and how to get here. Your access PIN is sent separately, by message.
           </p>
         </div>
       </section>
@@ -207,12 +240,12 @@ function Guia() {
           {MENU.map((g) => (
             <div key={g.grupo}>
               <p className="mb-3 text-center text-xs uppercase tracking-[0.2em] text-primary">
-                {g.grupo} · {g.grupoEn}
+                {g.grupo}
               </p>
               <div
                 className={`grid grid-cols-2 gap-3 ${g.opciones.length > 2 ? "sm:grid-cols-5" : ""}`}
               >
-                {g.opciones.map(({ id, es, en, Icono }) => (
+                {g.opciones.map(({ id, es, Icono }) => (
                   <a
                     key={id}
                     href={`#${id}`}
@@ -221,7 +254,6 @@ function Guia() {
                   >
                     <Icono aria-hidden="true" className="h-7 w-7" />
                     <span className="text-base font-semibold leading-tight">{es}</span>
-                    <span className="text-xs opacity-80">{en}</span>
                   </a>
                 ))}
               </div>
@@ -234,18 +266,11 @@ function Guia() {
             <Paso
               id="portal"
               titulo="1. Puerta de la calle"
-              tituloEn="Street door"
               video={VIDEO_PORTAL}
               etiqueta="Teclado de la puerta de la calle: pulse las 6 cifras de su PIN y después la tecla #"
             >
-              <Texto
-                es="En el teclado de la entrada, pulse las 6 cifras de su PIN y después la tecla #."
-                en="On the entrance keypad, press the 6 digits of your PIN and then the # key."
-              />
-              <Texto
-                es="No hace falta pulsar nada más. No pulse el timbre ni otras teclas."
-                en="Nothing else is needed. Do not press the bell or any other key."
-              />
+              <Texto es="En el teclado de la entrada, pulse las 6 cifras de su PIN y después la tecla #." />
+              <Texto es="No hace falta pulsar nada más. No pulse el timbre ni otras teclas." />
             </Paso>
           </div>
 
@@ -253,18 +278,11 @@ function Guia() {
             <Paso
               id="apartamento"
               titulo="2. Puerta de su apartamento"
-              tituloEn="Your apartment door"
               video={VIDEO_APARTAMENTO}
               etiqueta="Teclado de la puerta del apartamento: toque una tecla si está apagado, introduzca las 6 cifras y pulse el botón verde"
             >
-              <Texto
-                es="El teclado suele encenderse solo al acercarse. Si está apagado, toque cualquier tecla y espere a que se ilumine."
-                en="The keypad normally lights up by itself as you approach. If it is off, touch any key and wait until it lights up."
-              />
-              <Texto
-                es="Introduzca las 6 cifras de su PIN y pulse el botón verde ✓."
-                en="Enter the 6 digits of your PIN and press the green ✓ button."
-              />
+              <Texto es="El teclado suele encenderse solo al acercarse. Si está apagado, toque cualquier tecla y espere a que se ilumine." />
+              <Texto es="Introduzca las 6 cifras de su PIN y pulse el botón verde ✓." />
             </Paso>
           </div>
 
@@ -272,15 +290,11 @@ function Guia() {
             <Paso
               id="salida"
               titulo="Al salir"
-              tituloEn="When you leave"
               video={VIDEO_CIERRE}
               etiqueta="Cómo cerrar con pestillo: pulse la tecla Yale de arriba"
             >
-              <Texto
-                es="Cierre la puerta al salir. Para más seguridad y para que se eche el pestillo, pulse la tecla Yale de la parte de arriba del teclado."
-                en="Close the door when you leave. For extra security and to lock the deadbolt, press the Yale key at the top of the keypad."
-              />
-              <Texto es="Es opcional, pero recomendado." en="It is optional, but recommended." />
+              <Texto es="Cierre la puerta al salir. Para más seguridad y para que se eche el pestillo, pulse la tecla Yale de la parte de arriba del teclado." />
+              <Texto es="Es opcional, pero recomendado." />
             </Paso>
           </div>
 
@@ -288,21 +302,12 @@ function Guia() {
             <Paso
               id="stores"
               titulo="Stores"
-              tituloEn="Blinds"
               video={VIDEO_STORES}
               etiqueta="Mando de los stores: elija el canal con las flechas laterales y suba o baje con las flechas de arriba y de abajo"
             >
-              <Texto
-                es="El mando controla los dos stores: canal 1, blackout (exterior, para dormir); canal 2, translúcido (interior, para la intimidad)."
-                en="The remote controls both blinds: channel 1, blackout (outside, for sleeping); channel 2, translucent (inside, for privacy)."
-              />
-              <Texto
-                es="Elija el canal con las flechas laterales. Después, la flecha de arriba sube el store y la de abajo lo baja. Con una sola pulsación sube o baja del todo."
-                en="Choose the channel with the side arrows. Then the top arrow raises the blind and the bottom arrow lowers it. One press moves it all the way."
-              />
-              <p className="text-sm text-muted-foreground">
-                Solo funcionan los canales 1 y 2. · Only channels 1 and 2 work.
-              </p>
+              <Texto es="El mando controla los dos stores: canal 1, blackout (exterior, para dormir); canal 2, translúcido (interior, para la intimidad)." />
+              <Texto es="Elija el canal con las flechas laterales. Después, la flecha de arriba sube el store y la de abajo lo baja. Con una sola pulsación sube o baja del todo." />
+              <p className="text-sm text-muted-foreground">Solo funcionan los canales 1 y 2.</p>
             </Paso>
           </div>
 
@@ -310,29 +315,17 @@ function Guia() {
             <Paso
               id="clima"
               titulo="Climatización"
-              tituloEn="Heating & cooling"
               video={VIDEO_CLIMA}
               etiqueta="Mando de la climatización: botón de encendido y flechas de arriba y abajo para la temperatura"
             >
               <Texto
                 es={<strong>Pulse siempre suave. Si aprieta fuerte, el mando no responde.</strong>}
-                en={<strong>Always press gently. If you press hard, the control does not respond.</strong>}
               />
-              <Texto
-                es="Pulse el botón de encendido, arriba a la derecha. Se enciende una luz verde."
-                en="Press the power button, top right. A green light comes on."
-              />
-              <Texto
-                es="Elija la temperatura con las flechas de arriba y de abajo."
-                en="Set the temperature with the up and down arrows."
-              />
-              <Texto
-                es="Para apagar, pulse otra vez el botón de encendido."
-                en="To switch off, press the power button again."
-              />
+              <Texto es="Pulse el botón de encendido, arriba a la derecha. Se enciende una luz verde." />
+              <Texto es="Elija la temperatura con las flechas de arriba y de abajo." />
+              <Texto es="Para apagar, pulse otra vez el botón de encendido." />
               <p className="text-sm text-muted-foreground">
-                Si la pantalla está sin luz, la primera pulsación de una flecha solo la ilumina. · If
-                the screen is unlit, the first press of an arrow only lights it up.
+                Si la pantalla está sin luz, la primera pulsación de una flecha solo la ilumina.
               </p>
             </Paso>
           </div>
@@ -342,31 +335,34 @@ function Guia() {
               id="llegada"
               className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 sm:p-7"
             >
-              <h2 className="font-display text-3xl text-foreground">Cómo llegar</h2>
-              <p className="text-sm uppercase tracking-[0.2em] text-primary">Getting here</p>
-              <div className="mt-4 space-y-4 text-base text-foreground/90">
-                <Texto
-                  es={
-                    <>
-                      Estamos en{" "}
-                      <span translate="no" className="notranslate">
-                        Calle Tórtola, 10, Granada
-                      </span>
-                      , en el barrio de Beiro. La estación de tren, el metro y el bus del aeropuerto
-                      quedan a unos 2 minutos a pie.
-                    </>
-                  }
-                  en="We are at Calle Tórtola 10, Granada, in the Beiro district. The train station, the metro and the airport bus are about 2 minutes away on foot."
-                />
-                <Texto
-                  es="El acceso a los apartamentos es a pie de calle, sin escaleras."
-                  en="Access to the apartments is at street level, with no stairs."
-                />
-                <Texto
-                  es="Justo enfrente tiene un supermercado Covirán, y en la calle Cisne, muy cerca, hay varias cafeterías."
-                  en="There is a Covirán supermarket right across the street, and several cafés nearby on Calle Cisne."
-                />
+              <h2 className="text-center font-display text-3xl text-foreground">Cómo llegar</h2>
+              <p translate="no" className="notranslate mt-1 text-center text-base text-primary">
+                Calle Tórtola, 10 · Granada
+              </p>
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <Dato Icono={Train} grande="2 min a pie">
+                  Estación de tren, metro y bus del aeropuerto
+                </Dato>
+                <Dato Icono={ShoppingCart} grande="Justo enfrente">
+                  Supermercado{" "}
+                  <span translate="no" className="notranslate">
+                    Covirán
+                  </span>
+                </Dato>
+                <Dato Icono={Coffee} grande="Muy cerca">
+                  Cafeterías en la{" "}
+                  <span translate="no" className="notranslate">
+                    calle Cisne
+                  </span>
+                </Dato>
+                <Dato Icono={Accessibility} grande="Sin escaleras">
+                  Acceso a pie de calle
+                </Dato>
               </div>
+              <div className="mt-5 overflow-hidden rounded-2xl border border-border">
+                <GoogleMapEmbed />
+              </div>
+              <BotonMapa busqueda="Calle Tórtola 10, Granada">Cómo ir con Google Maps</BotonMapa>
             </article>
           </div>
 
@@ -375,22 +371,18 @@ function Guia() {
               id="aparcamiento"
               className="scroll-mt-6 rounded-3xl border border-border bg-card p-5 sm:p-7"
             >
-              <h2 className="font-display text-3xl text-foreground">Aparcamiento</h2>
-              <p className="text-sm uppercase tracking-[0.2em] text-primary">Parking</p>
-              <div className="mt-4 space-y-4 text-base text-foreground/90">
-                <Texto
-                  es="Disponemos de garaje privado, según disponibilidad y con coste adicional. Consúltenos al reservar."
-                  en="We have a private garage, subject to availability and at an extra cost. Please ask us when you book."
-                />
-                <Texto
-                  es="También hay un parking público junto a la estación de Renfe, a unos 5 minutos andando."
-                  en="There is also a public car park next to the Renfe train station, about 5 minutes away on foot."
-                />
-                <p className="text-sm text-muted-foreground">
-                  Iremos ampliando esta sección con más consejos para su llegada. · We will add more
-                  tips for your arrival here.
-                </p>
+              <h2 className="text-center font-display text-3xl text-foreground">Aparcamiento</h2>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <Dato Icono={Car} grande="Garaje privado">
+                  Según disponibilidad y con coste adicional. Consúltenos al reservar.
+                </Dato>
+                <Dato Icono={SquareParking} grande="5 min andando">
+                  Parking público junto a la estación de Renfe
+                </Dato>
               </div>
+              <BotonMapa busqueda="Parking estación de tren de Granada">
+                Ver el parking público en el mapa
+              </BotonMapa>
             </article>
           </div>
 
@@ -399,16 +391,14 @@ function Guia() {
               href="#menu"
               className="inline-block rounded-full border border-border bg-card px-5 py-2 text-sm text-foreground transition-colors hover:bg-muted"
             >
-              ↑ Volver al menú · Back to menu
+              ↑ Volver al menú
             </a>
           </p>
         </div>
 
         <div className="mt-8 rounded-3xl border border-border bg-card p-6 text-center">
-          <h2 className="font-display text-2xl">¿Alguna duda? · Any questions?</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Escríbanos o llámenos y le ayudamos. · Write or call us and we will help.
-          </p>
+          <h2 className="font-display text-2xl">¿Alguna duda?</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Escríbanos o llámenos y le ayudamos.</p>
           <p className="mt-3 text-sm text-foreground">
             <a
               href={`tel:${EMPRESA.telefonoLink}`}
