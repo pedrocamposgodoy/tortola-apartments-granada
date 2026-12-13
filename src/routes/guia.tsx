@@ -315,6 +315,10 @@ function Guia() {
               etiqueta="Mando de la climatización: botón de encendido y flechas de arriba y abajo para la temperatura"
             >
               <Texto
+                es={<strong>Pulse siempre suave. Si aprieta fuerte, el mando no responde.</strong>}
+                en={<strong>Always press gently. If you press hard, the control does not respond.</strong>}
+              />
+              <Texto
                 es="Pulse el botón de encendido, arriba a la derecha. Se enciende una luz verde."
                 en="Press the power button, top right. A green light comes on."
               />
