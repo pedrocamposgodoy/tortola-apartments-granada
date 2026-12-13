@@ -33,6 +33,7 @@ import {
   Baby,
   ShoppingCart,
   Pill,
+  BookOpen,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -580,12 +581,21 @@ function Index() {
               );
             })}
           </nav>
-          <Link
-            to="/tarifas"
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/50 bg-background/90 px-6 py-2.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-secondary"
-          >
-            Ver tarifas
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              to="/tarifas"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/50 bg-background/90 px-6 py-2.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-secondary"
+            >
+              Ver tarifas
+            </Link>
+            <Link
+              to="/guia"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-md transition-opacity hover:opacity-90"
+            >
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              Guía del viajero
+            </Link>
+          </div>
         </div>
         {/* Silueta de Sierra Nevada */}
         <svg
