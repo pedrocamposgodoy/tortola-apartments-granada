@@ -362,6 +362,10 @@ function Guia() {
                   es="El acceso a los apartamentos es a pie de calle, sin escaleras."
                   en="Access to the apartments is at street level, with no stairs."
                 />
+                <Texto
+                  es="Justo enfrente tiene un supermercado Covirán, y en la calle Cisne, muy cerca, hay varias cafeterías."
+                  en="There is a Covirán supermarket right across the street, and several cafés nearby on Calle Cisne."
+                />
               </div>
             </article>
           </div>
@@ -377,6 +381,10 @@ function Guia() {
                 <Texto
                   es="Disponemos de garaje privado, según disponibilidad y con coste adicional. Consúltenos al reservar."
                   en="We have a private garage, subject to availability and at an extra cost. Please ask us when you book."
+                />
+                <Texto
+                  es="También hay un parking público junto a la estación de Renfe, a unos 5 minutos andando."
+                  en="There is also a public car park next to the Renfe train station, about 5 minutes away on foot."
                 />
                 <p className="text-sm text-muted-foreground">
                   Iremos ampliando esta sección con más consejos para su llegada. · We will add more
