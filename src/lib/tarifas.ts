@@ -16,8 +16,8 @@ export type Tramo = {
 };
 
 export const TRAMOS: Tramo[] = [
-  { clave: "semana", titulo: "Entre semana", detalle: "Domingo a jueves", precio: 85, destacado: false },
-  { clave: "finde", titulo: "Fin de semana", detalle: "Viernes y sábado", precio: 120, destacado: true },
+  { clave: "semana", titulo: "Entre semana", detalle: "Domingo a miércoles", precio: 85, destacado: false },
+  { clave: "finde", titulo: "Fin de semana", detalle: "Jueves, viernes y sábado", precio: 120, destacado: true },
 ];
 
 /** PDF descargable con las mismas tarifas (archivo en /public). */
