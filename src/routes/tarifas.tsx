@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { EMPRESA } from "@/lib/empresa";
-import { PERIODO_TARIFAS, REGLAS_TARIFAS, TARIFAS, TIPOS_DIA } from "@/lib/tarifas";
+import { PDF_TARIFAS, REGLAS_TARIFAS, TRAMOS } from "@/lib/tarifas";
 import { LanguageSelector } from "@/components/LanguageSelector";
 import { LegalLinks } from "@/components/LegalLinks";
 
 const URL_PAGINA = "https://www.apartamentostortola.com/tarifas";
-const TITULO = "Tarifas de diciembre 2026 | Apartamentos Tórtola 10 · Granada";
+const TITULO = "Tarifas | Apartamentos Tórtola 10 · Granada";
 const DESCRIPCION =
-  "Tarifas de diciembre de 2026 de los apartamentos Perla, Jade y Coral en Granada: precio por noche, hasta 4 personas, limpieza e IVA incluidos. Reserva directa.";
+  "Tarifas de los apartamentos Tórtola 10 en Granada: 85 € por noche entre semana y 120 € en fin de semana, hasta 4 personas, limpieza e IVA incluidos. Reserva directa.";
 
 export const Route = createFileRoute("/tarifas")({
   head: () => ({
@@ -68,46 +68,36 @@ function Tarifas() {
             Calle Tórtola 10 · Granada
           </p>
           <h1 className="mt-4 font-display text-4xl leading-tight text-foreground sm:text-5xl">
-            Tarifas de diciembre
+            Tarifas
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base font-medium text-foreground/80">
-            Precios para estancias en {PERIODO_TARIFAS}. Por noche, hasta 4 personas, con limpieza
-            final e IVA incluidos. Reserva directa, sin comisiones.
+            Misma tarifa en los tres apartamentos. Por noche, hasta 4 personas, con limpieza final
+            e IVA incluidos. Reserva directa, sin comisiones.
           </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-10">
-        <div className="grid gap-6">
-          {TARIFAS.map((a) => (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {TRAMOS.map((t) => (
             <article
-              key={a.nombre}
-              className="overflow-hidden rounded-3xl"
-              style={{ background: a.fondo, boxShadow: "var(--shadow-soft)" }}
+              key={t.clave}
+              className={
+                t.destacado
+                  ? "rounded-3xl bg-primary px-6 py-9 text-center text-primary-foreground"
+                  : "rounded-3xl border border-border bg-white px-6 py-9 text-center text-foreground"
+              }
+              style={{ boxShadow: "var(--shadow-soft)" }}
             >
-              <div
-                className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 text-white"
-                style={{ background: a.color }}
-              >
-                <h2 className="font-display text-3xl">{a.nombre}</h2>
-                <span className="text-sm opacity-95">
-                  {a.m2} m² · {a.nota}
-                </span>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.25em] opacity-80">
+                {t.titulo}
+              </h2>
+              <div className="mt-4 font-display text-6xl font-bold leading-none">
+                {t.precio} <span className="text-3xl font-medium">€</span>
               </div>
-              <div className="grid grid-cols-3 gap-3 p-4">
-                {TIPOS_DIA.map((t) => (
-                  <div key={t.clave} className="rounded-2xl bg-white px-2 py-4 text-center">
-                    <div className="text-sm font-semibold text-neutral-700">{t.titulo}</div>
-                    <div className="text-[11px] leading-tight text-neutral-500">{t.detalle}</div>
-                    <div
-                      className="mt-1 font-display text-3xl font-bold sm:text-4xl"
-                      style={{ color: a.color }}
-                    >
-                      {a.precios[t.clave]} €
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <div className="mt-2 text-sm opacity-80">por noche</div>
+              <div className="mx-auto my-4 h-px w-12 bg-current opacity-30" />
+              <div className="text-sm font-medium">{t.detalle}</div>
             </article>
           ))}
         </div>
@@ -122,6 +112,15 @@ function Tarifas() {
         </div>
 
         <div className="mt-8 text-center">
+          <a
+            href={PDF_TARIFAS}
+            download
+            className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          >
+            <Download className="h-4 w-4" />
+            Descargar las tarifas en PDF
+          </a>
+          <br />
           <a
             href={`mailto:${EMPRESA.email}?subject=${asunto}`}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
