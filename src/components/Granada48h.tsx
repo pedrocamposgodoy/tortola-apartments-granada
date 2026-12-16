@@ -61,21 +61,6 @@ const perfiles: Perfil[] = [
     },
     mapa: "https://www.google.com/maps/search/Parque+de+las+Ciencias+Parque+Garcia+Lorca+Generalife+Granada",
   },
-  {
-    id: "mascota",
-    emoji: "🐶",
-    nombre: "Con Mascota (Pet-Friendly)",
-    intro: "Granada al aire libre, con espacios abiertos y terrazas donde tu mascota es bienvenida.",
-    dia1: {
-      manana: "Paseo por la Ribera del Genil o por la Dehesa del Generalife.",
-      tarde: "Terrazas pet-friendly en la Plaza Larga del Albaicín.",
-    },
-    dia2: {
-      manana: "Ruta por los miradores exteriores de la ciudad.",
-      tarde: "Escapada a la Vega de Granada: caminos llanos entre campos y acequias.",
-    },
-    mapa: "https://www.google.com/maps/search/Paseo+del+Genil+Dehesa+del+Generalife+Plaza+Larga+Granada",
-  },
 ];
 
 function DiaBloque({ titulo, plan }: { titulo: string; plan: Plan }) {

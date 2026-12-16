@@ -140,7 +140,7 @@ export const Route = createFileRoute("/")({
           numberOfRooms: 3,
           inLanguage: "es",
           geo: { "@type": "GeoCoordinates", latitude: 37.185439, longitude: -3.609873 },
-          amenityFeature: ["Check-in autónomo 24/7", "Garaje privado con punto de carga eléctrica (sujeto a disponibilidad)", "Apartamento Coral adaptado para personas con movilidad reducida", "Apartamento Jade que admite mascotas (perros y gatos)"].map((n) => ({
+          amenityFeature: ["Check-in autónomo 24/7", "Garaje privado con punto de carga eléctrica (sujeto a disponibilidad)", "Apartamento Coral adaptado para personas con movilidad reducida"].map((n) => ({
             "@type": "LocationFeatureSpecification",
             name: n,
             value: true,
@@ -194,8 +194,7 @@ const apartamentos = [
     colorFondo: "bg-emerald-50",
     borde: "border-t-emerald-500",
     accesible: false,
-    mascotas: true,
-    desc: "Compacto y acogedor, con salón-cocina de 21 m² y baño con ducha de obra. Es el apartamento que admite mascotas (perros y gatos).",
+    desc: "Compacto y acogedor, con salón-cocina de 21 m² y baño con ducha de obra.",
     detalles: ["35 m²"],
     fotos: [{ src: "/images/puerta-jade.webp", alt: "Puerta del Apartamento Jade con su nombre en letras metálicas" }],
   },
@@ -310,11 +309,6 @@ const faqsLlegada = [
     pregunta: "¿El garaje está garantizado o sujeto a disponibilidad?",
     respuesta:
       "El garaje es privado, tiene un coste adicional y está sujeto a disponibilidad. Dispone de punto de carga normal (no rápida) para coches eléctricos. Te recomendamos reservarlo con antelación. El aparcamiento público en el centro de Granada cuesta 15–17 €/noche.",
-  },
-  {
-    pregunta: "¿Se admiten mascotas? ¿Puedo viajar con mi perro o mi gato?",
-    respuesta:
-      "Sí. El Apartamento Jade es pet friendly y admite mascotas (perros y gatos), para que disfrutes de Granada con tu compañero de cuatro patas. Está a pie de calle, sin escaleras, y a 2 minutos a pie de la estación de tren y el metro. Pregúntanos por el suplemento y las condiciones, que dependen de la mascota (sobre todo del tamaño del perro): escríbenos antes de reservar y te lo confirmamos. Los perros de asistencia son bienvenidos en todos los apartamentos, sin suplemento.",
   },
   {
     pregunta: "¿Se puede alquilar por estancias largas?",
@@ -634,7 +628,7 @@ function Index() {
           </p>
           <h2 className="mt-2 text-center font-display text-5xl sm:text-6xl">Los apartamentos</h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-muted-foreground">
-            Los tres tienen la misma distribución, dormitorio independiente, techos de 3&nbsp;m y capacidad para 4 personas. Elige por luz, espacio, accesibilidad o si viajas con tu mascota.
+            Los tres tienen la misma distribución, dormitorio independiente, techos de 3&nbsp;m y capacidad para 4 personas. Elige por luz, espacio o accesibilidad.
           </p>
           <ApartamentosGaleria
             apartamentos={apartamentos}

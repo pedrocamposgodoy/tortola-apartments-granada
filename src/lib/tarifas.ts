@@ -28,6 +28,5 @@ export const REGLAS_TARIFAS: string[] = [
   "Limpieza final e IVA incluidos.",
   "Estancia mínima: 2 noches.",
   "Fechas especiales (Semana Santa, fin de año, puentes): consúltanos tarifa y disponibilidad.",
-  "Mascotas: solo en Jade, consulta el suplemento.",
   "Precios de apertura, sujetos a cambios. Te confirmamos el precio final por correo antes de reservar.",
 ];
