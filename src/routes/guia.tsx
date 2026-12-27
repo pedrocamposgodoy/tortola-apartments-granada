@@ -13,6 +13,7 @@ import {
   SquareParking,
   Thermometer,
   Train,
+  TriangleAlert,
 } from "lucide-react";
 import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -318,9 +319,13 @@ function Guia() {
               video={VIDEO_CLIMA}
               etiqueta="Mando de la climatización: botón de encendido y flechas de arriba y abajo para la temperatura"
             >
-              <Texto
-                es={<strong>Pulse siempre suave. Si aprieta fuerte, el mando no responde.</strong>}
-              />
+              <aside className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
+                <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+                <div>
+                  <p className="font-semibold">Importante: no presione con fuerza los botones.</p>
+                  <p className="mt-1">Basta con una ligera presión del dedo. Si presiona demasiado fuerte, el mando no responderá.</p>
+                </div>
+              </aside>
               <Texto es="Pulse el botón de encendido, arriba a la derecha. Se enciende una luz verde." />
               <Texto es="Elija la temperatura con las flechas de arriba y de abajo." />
               <Texto es="Para apagar, pulse otra vez el botón de encendido." />
