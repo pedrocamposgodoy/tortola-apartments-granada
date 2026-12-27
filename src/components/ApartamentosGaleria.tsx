@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Accessibility, Mail, PawPrint } from "lucide-react";
 
 export type Foto = { src: string; alt: string };
@@ -18,24 +18,32 @@ type Props = {
   abrir: (a: Apto, index: number) => void;
 };
 
+// Cada apartamento conserva su identidad sin alterar la paleta general de Tórtola.
+const temas: Record<string, { fondo: string; acento: string; suave: string; borde: string }> = {
+  perla: { fondo: "oklch(0.975 0.008 80)", acento: "oklch(0.42 0.025 70)", suave: "oklch(0.935 0.018 75)", borde: "oklch(0.80 0.022 75)" },
+  jade: { fondo: "oklch(0.965 0.018 155)", acento: "oklch(0.40 0.065 158)", suave: "oklch(0.91 0.035 155)", borde: "oklch(0.72 0.07 153)" },
+  coral: { fondo: "oklch(0.97 0.018 35)", acento: "oklch(0.43 0.10 35)", suave: "oklch(0.925 0.035 35)", borde: "oklch(0.75 0.10 35)" },
+};
+const temaPorDefecto = temas.perla;
+
 const mailto = (nombre: string) =>
   `mailto:reservas@apartamentostortola.com?subject=${encodeURIComponent("Consulta " + nombre)}`;
 
 function Cuerpo({ a, className = "" }: { a: Apto; className?: string }) {
   return (
-    <div className={`flex flex-1 flex-col p-6 ${className}`}>
-      <h3 translate="no" className="notranslate font-display text-3xl">{a.nombre}</h3>
-      <p className="mt-3 text-sm text-muted-foreground">{a.desc}</p>
+    <div className={`flex flex-1 flex-col px-6 pb-6 pt-5 ${className}`}>
+      <h3 translate="no" className="notranslate font-display text-3xl font-semibold leading-tight text-[var(--apto-acento)]">{a.nombre}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-foreground/85">{a.desc}</p>
       <ul className="mb-6 mt-5 flex flex-wrap gap-2">
         {a.detalles.map((d) => (
-          <li key={d} className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">{d}</li>
+          <li key={d} className="rounded-full bg-[var(--apto-suave)] px-3 py-1.5 text-xs font-semibold text-[var(--apto-acento)]">{d}</li>
         ))}
       </ul>
       <a
         href={mailto(a.nombre)}
-        className="mt-auto flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"
+        className="mt-auto flex w-full items-center justify-center gap-2 rounded-full bg-[var(--apto-acento)] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--apto-acento)]"
       >
-        <Mail className="h-4 w-4" />
+        <Mail className="h-4 w-4" aria-hidden="true" />
         Consultar este apartamento
       </a>
     </div>
@@ -73,12 +81,21 @@ function Etiquetas({ a }: { a: Apto }) {
 /* Foto principal + miniaturas visibles; la tira solo aparece si hay más de una foto */
 function Miniaturas({ a, abrir }: { a: Apto; abrir: Props["abrir"] }) {
   const [i, setI] = useState(0);
+  const tema = temas[a.id] ?? temaPorDefecto;
+  const estilo = {
+    "--apto-fondo": tema.fondo,
+    "--apto-acento": tema.acento,
+    "--apto-suave": tema.suave,
+    "--apto-borde": tema.borde,
+    boxShadow: "var(--shadow-soft)",
+  } as CSSProperties;
   return (
-    <article className={`flex flex-col overflow-hidden rounded-2xl border-t-4 ${a.borde} ${a.colorFondo}`} style={{ boxShadow: "var(--shadow-soft)" }}>
-      <div className="relative">
+    <article className="flex flex-col overflow-hidden rounded-3xl border border-[var(--apto-borde)] bg-[var(--apto-fondo)]" style={estilo}>
+      <div aria-hidden="true" className="h-1.5 bg-[var(--apto-borde)]" />
+      <div className="relative mx-3 mt-3 overflow-hidden rounded-2xl bg-[var(--apto-suave)] sm:mx-4 sm:mt-4">
         {a.fotos.length > 0 ? (
-          <button type="button" onClick={() => abrir(a, i)} className="block w-full" aria-label={`Ampliar foto de ${a.nombre}`}>
-            <img src={a.fotos[i]!.src} alt={a.fotos[i]!.alt} loading="lazy" className="h-72 w-full object-cover" />
+          <button type="button" onClick={() => abrir(a, i)} className="group block w-full focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--apto-acento)]" aria-label={`Ampliar foto de ${a.nombre}`}>
+            <img src={a.fotos[i]!.src} alt={a.fotos[i]!.alt} loading="lazy" className={`h-72 w-full ${a.fotos.length === 1 ? "object-contain" : "object-cover"}`} />
           </button>
         ) : (
           <div className="flex h-72 w-full flex-col items-center justify-center gap-1 bg-pastel px-6 text-center">
@@ -118,7 +135,7 @@ function Miniaturas({ a, abrir }: { a: Apto; abrir: Props["abrir"] }) {
 
 export function ApartamentosGaleria({ apartamentos, abrir }: Props) {
   return (
-    <div className="mt-12 grid gap-8 md:grid-cols-3 lg:gap-10">
+    <div className="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
       {apartamentos.map((a) => (
         <Miniaturas key={a.id} a={a} abrir={abrir} />
       ))}

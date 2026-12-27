@@ -34,6 +34,7 @@ import {
   ShoppingCart,
   Pill,
   BookOpen,
+  CalendarDays,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -580,7 +581,8 @@ function Index() {
               to="/tarifas"
               className="inline-flex items-center gap-2 rounded-full border border-primary/50 bg-background/90 px-6 py-2.5 text-sm font-semibold text-primary shadow-sm transition-colors hover:bg-secondary"
             >
-              Ver tarifas
+              <CalendarDays className="h-4 w-4" aria-hidden="true" />
+              Consultar precios
             </Link>
             <Link
               to="/guia"
